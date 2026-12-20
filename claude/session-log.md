@@ -3,7 +3,7 @@
 One row per session, newest at the bottom. Open reminders at the top; drop them when done.
 
 ## Open reminders
-- 0.3.0 not installed on a phone yet; 0.2.0 No lunch not tried in a browser yet: check a done day, a planned day and the clock-out advice with it ticked.
+- Big Punchy 0.5.1 is live: check it on the phone (board, Needs testing). Reinstall to get the outline icon; sync or back up first.
 
 ## Sessions
 | # | Date | Version | Done | Next |
@@ -15,3 +15,4 @@ One row per session, newest at the bottom. Open reminders at the top; drop them 
 | 5 | 2026-11-25 | 0.4.0 | Holidays: Holiday button per day card (credits one day's share, hides punches), `[HLY]` detected on PDF load (before, the $ amount was read as PTO hours). PTO is now one total per week, typed in the top card or loaded from the PDF (summary total, placed by weekly total minus punches); top card shows credited hours split into worked, PTO and holiday with a bar. Plan never goes below zero hours when PTO covers a day. Fully offline: fonts and pdf.js bundled, service worker precaches all of it, page falls back to the saved copy after 3 s. Storage key to `-v2` with migration. Fictional test timesheet added in `samples/` (HTML source + PDF); the real export used for first testing was deleted. | Owner loads a real PDF on the phone and checks the PTO week and holiday. |
 | 6 | 2026-12-20 | 0.5.0 | Remade as Big Punchy, a Big app (Q&A with the owner first: name, copper hue out of the Suite, sync, same repo, Today/Week/Settings, Settings and backup only). Big app look (Fredoka and Nunito shipped in `fonts/`, copper palette and slice icons), shared `sync.js`, `feedback.js`, `guard.js`; new key `punchy-v1` with a migration from `timecard-balancer-v2`/`-v1`; backup download, share and import; Android Back button; `sw.js` network-first with install precache. Math and Paycom import unchanged. Checks: app-check gate PASS with three fictional fixtures (Timecard v1, v2, Punchy v1); sample PDF import gives the expected 10.50 h PTO, holiday and punches. Added `claude/vision.md`, board, copper rows in the kit's color bible. | Try this: open the installed Timecard after the push; your punches are there, then check Today against a day you know. |
 | 7 | 2026-12-20 | 0.5.1 | Owner: work apps get the inverted icon. Icons and header logo now copper ring and spokes on white, like Big Shiny's steel. | Reinstall on the phone to see the new home screen icon. |
+| 8 | 2026-12-20 | 0.5.2 | Owner's install still showed the old icon (the phone kept its saved copy under the same file name). Icons renamed to punchy-192.png, punchy-512.png and punchy-apple-180.png, so phones fetch them new. | Owner installs again and sees the copper outline icon. |

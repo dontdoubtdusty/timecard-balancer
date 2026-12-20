@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.2 (2026-12-20)
+- Installing now picks up the new copper icon instead of an old saved one.
+
 ## 0.5.1 (2026-12-20)
 - New home screen icon: the copper slice on white, the work-app style shared with Big Shiny.
 
