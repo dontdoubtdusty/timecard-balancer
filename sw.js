@@ -1,9 +1,9 @@
-// Offline support for Timecard Balancer.
-// Punches are NOT stored here; they live in the browser's localStorage. This file only keeps
-// a copy of the app itself (page, icons, fonts, PDF reader) so it opens and works without a connection.
-// When you change any file below, bump VERSION so phones pick up the new copy.
-const VERSION = 'v3';
-const CACHE = 'timecard-balancer-' + VERSION;
+// Offline helper for Big Punchy. Tries the internet first, so a new version shows up on the next open; falls back to
+// the saved copy when there is no connection. Every app file is saved on install, so even the first offline open has
+// the fonts and the PDF reader. Punches are never stored here: they live in localStorage (and the cloud, if signed in).
+// When the file list below changes, bump VERSION.
+const VERSION = 'v4';
+const CACHE = 'big-punchy-' + VERSION;
 const APP_FILES = [
   './',
   './index.html',
@@ -11,55 +11,28 @@ const APP_FILES = [
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
+  './guard.js',
+  './feedback.js',
+  './sync.js',
+  './fonts/fredoka-latin.woff2',
+  './fonts/nunito-latin.woff2',
   './vendor/pdfjs/pdf.min.js',
-  './vendor/pdfjs/pdf.worker.min.js',
-  './fonts/barlow-400.woff2',
-  './fonts/barlow-500.woff2',
-  './fonts/barlow-600.woff2',
-  './fonts/barlow-condensed-500.woff2',
-  './fonts/barlow-condensed-600.woff2',
-  './fonts/barlow-condensed-700.woff2',
-  './fonts/ibm-plex-mono-400.woff2',
-  './fonts/ibm-plex-mono-500.woff2',
-  './fonts/ibm-plex-mono-600.woff2'
+  './vendor/pdfjs/pdf.worker.min.js'
 ];
 
-// Install: save every app file up front, so the first offline open already has everything
+// Install: save every app file up front
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(APP_FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(APP_FILES)).catch(() => {}).then(() => self.skipWaiting()));
 });
-
-// Activate: delete saved copies from older versions
+// Activate: drop older copies of the app (Timecard Balancer's included)
 self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k.startsWith('timecard-balancer-') && k !== CACHE).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'guard').map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
 });
-
+// Only this site's own files; sign-in and database traffic (googleapis.com, gstatic.com) always goes to the network
 self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-
-  // The page itself: try the network first so updates show up, but give up after 3 seconds
-  // (weak signal) and open the saved copy instead
-  if (req.mode === 'navigate') {
-    const net = fetch(req).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return res; });
-    const slow = new Promise((_, rej) => setTimeout(() => rej(new Error('slow')), 3000));
-    e.respondWith(
-      Promise.race([net, slow]).catch(() => caches.match('./index.html').then(hit => hit || net))
-    );
-    return;
-  }
-
-  // Everything else (icons, fonts, PDF reader): use the saved copy, fetch and save it if missing
-  e.respondWith(
-    caches.match(req).then(hit => hit || fetch(req).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
-      return res;
-    }))
-  );
+  const r = e.request, h = new URL(r.url).hostname;
+  if (r.method !== 'GET' || h !== self.location.hostname) return;
+  e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(k => k.put(r, c)) } return res })
+    .catch(() => caches.match(r, { ignoreSearch: true }).then(m => m || (r.mode === 'navigate' ? caches.match('./') : undefined))));
 });

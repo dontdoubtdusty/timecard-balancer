@@ -1,0 +1,1 @@
+{"timecard-balancer-v1":{"settings":{"start":"08:15","lunch":30,"days":4},"active":"2026-11-15","weeks":{"2026-11-15":{"target":2280,"adjust":null,"method":"out","days":{"2026-11-16":{"in":"08:12","lout":"12:01","lin":"12:29","out":"17:44","pto":0},"2026-11-17":{"in":null,"lout":null,"lin":null,"out":null,"pto":285}}}}}}

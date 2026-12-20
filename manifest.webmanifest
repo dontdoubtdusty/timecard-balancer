@@ -1,13 +1,13 @@
 {
-  "name": "Timecard Balancer",
-  "short_name": "Timecard",
-  "description": "Minutes over or under your weekly hours, and when to clock out to land on target. Your punches stay on your device.",
+  "name": "Big Punchy Timecard",
+  "short_name": "Big Punchy",
+  "description": "Minutes over or under your weekly hours, and when to clock out to land on target.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#eef1f3",
-  "theme_color": "#0d5c73",
+  "background_color": "#fbf8f5",
+  "theme_color": "#fbf8f5",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

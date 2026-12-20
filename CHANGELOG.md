@@ -1,0 +1,24 @@
+# Changelog
+
+## 0.5.0 (2026-12-20)
+- Timecard Balancer is now Big Punchy, a Big app in copper, with Today, Week and Settings tabs. Your punches come along.
+- Today opens on how far over or under you are, then when to clock out, then today's punches.
+- Sync your punches between phone and computer by signing in under Settings.
+- Settings has your planning defaults, light and dark looks, and backups you can download, share and restore.
+
+## 0.4.0 (2026-11-25)
+- Holidays: a Holiday button on each day, and holidays on a loaded Paycom PDF are recognized.
+- PTO is one total per week, and the top card splits your hours into worked, PTO and holiday.
+- Works fully offline once opened.
+
+## 0.3.1 (2026-11-25)
+- No lunch now simply counts from In to Out. Two-punch days on a loaded PDF come in with No lunch ticked.
+
+## 0.3.0 (2026-11-24)
+- Install it on your phone's home screen as Timecard.
+
+## 0.2.0 (2026-11-24)
+- A No lunch box for each day.
+
+## 0.1.0 (2026-11-24)
+- First version: enter or load your punches and see how many minutes you are over or under the weekly target.

@@ -1,35 +1,76 @@
 # CLAUDE.md
 
-The shared rules in `D:\My Documents\rpret\GitHub\CLAUDE.md` also apply; this file wins where they disagree.
+## This app
+Big Punchy (Timecard): shows how many minutes over or under the weekly target the owner is, and when to clock out (or
+how long a lunch to take) to land on it. Punches are typed in or loaded from a Paycom Web Time Sheet PDF. Started as
+Timecard Balancer (claude.ai artifact, then this repo on 2026-11-24); remade as a Big app on 2026-12-20. Vision:
+`claude/vision.md`. Board: `claude/board.md` (`Board.bat`).
 
-## What this is
-Timecard Balancer: a one-page browser tool that shows how many minutes over or under the weekly target the owner is,
-and when to clock out (or how long a lunch to take) to land on it. Punches can be typed in or loaded from a Paycom Web
-Time Sheet PDF. First built as a claude.ai artifact (https://claude.ai/artifact/M7xwZT8uvT25b8SZxSr1XT), moved here
-2026-11-24.
-
-## Run
-Live at https://dontdoubtdusty.github.io/timecard-balancer/ (GitHub Pages from `main`, root), installable as a PWA
-(progressive web app: a web page the phone installs like an app) via `manifest.webmanifest` and `sw.js`, same pattern as
-the Big apps. Locally, open `index.html` in a browser (the service worker only registers over https). No build step, no
-packages. Data is saved in the browser's localStorage under the key `timecard-balancer-v2`, per device and browser
-(v1 data is migrated on first load: per-day PTO summed into the week's `pto`).
-
-When any file listed in `sw.js` changes, bump `VERSION` in `sw.js` too, or installed copies keep serving old files.
-The service worker precaches everything, so the installed app never needs the network.
-
-## Version
-`<span class="ver">` in the `h1` of `index.html`. Rules in `claude/versioning.md`.
+- Repo and address unchanged: `timecard-balancer`, https://dontdoubtdusty.github.io/timecard-balancer/.
+- Storage key `punchy-v1`. On first open it reads Timecard Balancer's `timecard-balancer-v2` (or `-v1`) and migrates it
+  (`MIGRATIONS[0]`); the old key is left in place, untouched. Sync app name: `timecard` (`users/{uid}/apps/timecard`).
+- Version: `<span class="ver">` in the header of `index.html`, and `VER` in its script (Guard's error log). Rules in
+  `claude/versioning.md`.
+- Hue: copper, the seventh Big app hue (Main `#b36a3c`, Soft `#dc9566`, Light `#f6e4d6`, Ink `#8f4f26`). Owner's
+  choice, 2026-12-20. Out of the Suite, like Big Shiny. Not yet named in the shared block below (it lists eight apps).
+- Tabs: Today (the balance first: the core job), Week, Settings. No push.
+- Offline first: fonts in `fonts/` (Fredoka and Nunito, OFL) and pdf.js 3.11.174 in `vendor/pdfjs/` (Apache-2.0) ship
+  with the app; `sw.js` saves every app file on install. The only internet use is sync (Firebase, from gstatic.com).
+  A new asset goes in the repo and in `APP_FILES` in `sw.js` (bump `VERSION` there), never a CDN link.
 
 ## Project rules
-- Public repo: never commit real punch times, PTO or Paycom exports (no sample data in `SEED`). The only PDF allowed is
-  the fictional `samples/sample-timesheet.pdf`.
-- Test PDF import against `samples/sample-timesheet.pdf` (made up, same layout and text order as a Paycom Web Time
-  Sheet; regenerate from `samples/sample-timesheet.html`, command in its top comment). Expected: week of 11/22 gets
-  10.50 h PTO (summary 4.20 + 6.30), Thu 11/26 is a holiday ($150.00 is not hours), Tue 11/24 loads In 08:00 / Out
-  13:30 with No lunch, Mon and Fri load four punches.
-- Fully offline: no internet requests at all. Fonts live in `fonts/` (OFL), pdf.js 3.11.174 in `vendor/pdfjs/`
-  (Apache-2.0); add any new asset to the repo and to `APP_FILES` in `sw.js`, never a CDN link.
+- Public repo: never commit real punch times, PTO or Paycom exports. Fixtures and samples are made up. The only PDF
+  allowed is the fictional `samples/sample-timesheet.pdf`.
+- Test PDF import against `samples/sample-timesheet.pdf` (regenerate from `samples/sample-timesheet.html`, command in
+  its top comment). Expected: week of 11/22 gets 10.50 h PTO (summary 4.20 + 6.30), Thu 11/26 is a holiday ($150.00
+  is not hours), Tue 11/24 loads In 08:00 / Out 13:30 with No lunch, Mon and Fri load four punches.
 - Paycom PTO is a week lump (`week.pto`): the PDF lists it only in the pay-period summary, so `parsePaycom` places it
   by weekly total minus punched hours. Holidays (`day.holiday`) credit one day's share and ignore punches.
-- If the localStorage data shape changes, bump the key (`-v2`) and migrate the old data rather than dropping it.
+- Gate before a push: `node claude/kit/mobile/tools/app-check.js timecard-balancer --gate --fixtures timecard-balancer/claude/fixtures`
+  (from the GitHub root). Fixtures: Timecard v1 and v2 saves and a Big Punchy v1 save, all fictional.
+
+<!-- BIG APPS SHARED START -->
+## The Big apps
+One of eight single-file web apps (budget, cooking, diet, reminders, cleaning, habits, backroom-cleanup in the Home
+Projects folder, and suite, which shows six of them in one place; Big Shiny (cleaning) stays out of the Suite). Each is `index.html` with no build step and no server, installed as a PWA from GitHub Pages
+(`dontdoubtdusty.github.io/<repo>/`), with `sw.js`, `manifest.webmanifest`, `sync.js` and `feedback.js`.
+
+When the GitHub root (`D:\My Documents\rpret\GitHub`) is present, its `CLAUDE.md` applies too and wins where this
+block is silent; the app kit there (`claude/kit/mobile/README.md`) holds the full rules and the check tools. This
+block is for a session that has only this repo.
+
+## Rules
+- Change only what was asked; list other problems instead of fixing them. Ideas go in `claude/ideas.md`.
+- No emojis anywhere (code, comments, UI text, docs). Icons are inline SVG.
+- Plain-language comments: one per function or block, saying what it does.
+- Versions are `major.minor.patch` (tweak = patch, more = minor, major only when the owner says). Bump the
+  `<span class="ver">` in `index.html` with every change. The Suite is bumped only when its own files change.
+- `README.md` is for users only.
+- Commit and push only when asked. Stage files by name; never `git add -A`, `git add .`, `commit -a`, amend,
+  `--no-verify` or `git stash`.
+- Every push is a release: GitHub Pages serves it and `sw.js` loads it on the next online open. Check before pushing.
+
+## Shared code
+- `sync.js`, `feedback.js` and `guard.js` are the same in every Big app, and `push.js` in Big Healthy, Big Nudgy and the Suite. The master
+  copies live in the GitHub root at `claude/kit/mobile/shared/`. Never edit a copy alone: change the master, copy it
+  into every app that has the file, bump each app.
+- The Suite keeps its own copies of some app rules for its Home cards (for example `dietTarget` for Big Skinny,
+  `habitWeek` for Big Healthy). When an app changes how it counts or shows something, check the Suite's card code.
+- One Firebase project, `big-juicy-apps`. Data lives at `users/{uid}/apps/{app}`; the rules are in the
+  `notify-functions` folder (`firestore.rules`), not in this repo.
+
+## Saved data
+- One localStorage key, a data version and `MIGRATIONS` (one function per format change). An old format is migrated,
+  never refused; unreadable data is kept aside, never overwritten.
+- Sync is whole-document, newest save wins (`sync.js`). Since 2026-12-13 (owner chose this over per-field merge) the
+  losing copy is kept on the device as a spare the person can restore from Settings, and a save is always stamped later
+  than the last copy the device saw, so a slow clock does not lose. Two devices editing at once still means one edit
+  ends up in a spare, not merged: do not build features that assume they can. `sync-sim.js` must pass.
+- Never change the shape of saved data without a migration and a note in the README's data section.
+
+## Proof
+- Find the cause before changing anything. Say which checks ran and what they gave, and what could not be checked.
+- With the root present: `node claude/kit/mobile/tools/app-check.js <repo> --gate` before a push; look at the phone
+  screenshots it saves. Without it (a cloud session): say the phone check was not run.
+- Touch targets at least 48 px, text at least 12 px, every control named, works at 320 px wide.
+<!-- BIG APPS SHARED END -->
