@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.1 (2026-12-20)
+- New home screen icon: the copper slice on white, the work-app style shared with Big Shiny.
+
 ## 0.5.0 (2026-12-20)
 - Timecard Balancer is now Big Punchy, a Big app in copper, with Today, Week and Settings tabs. Your punches come along.
 - Today opens on how far over or under you are, then when to clock out, then today's punches.

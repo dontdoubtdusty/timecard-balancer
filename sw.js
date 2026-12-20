@@ -2,7 +2,7 @@
 // the saved copy when there is no connection. Every app file is saved on install, so even the first offline open has
 // the fonts and the PDF reader. Punches are never stored here: they live in localStorage (and the cloud, if signed in).
 // When the file list below changes, bump VERSION.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = 'big-punchy-' + VERSION;
 const APP_FILES = [
   './',

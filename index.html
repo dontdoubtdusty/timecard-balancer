@@ -141,7 +141,7 @@ button.g,button.x{min-width:48px}
 @media(max-width:340px){.punches{grid-template-columns:repeat(2,minmax(0,1fr))}.stat b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style></head>
-<body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#b36a3c"/><circle cx="16" cy="16" r="12.2" fill="#f6e4d6"/><circle cx="16" cy="16" r="10.6" fill="#dc9566"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#f6e4d6" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#f6e4d6"/></svg><span><span class="jz">Big Punchy</span> Timecard <span class="ver">v0.5.0</span></span></span></header>
+<body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#b36a3c"/><circle cx="16" cy="16" r="12.2" fill="#fff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#b36a3c" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#b36a3c"/></svg><span><span class="jz">Big Punchy</span> Timecard <span class="ver">v0.5.1</span></span></span></header>
 <main id="app"></main><nav id="nav" aria-label="Sections"></nav><div id="toast" role="status" aria-live="polite"></div><div id="dlg" hidden></div>
 <input type="file" id="pdfIn" accept="application/pdf,.pdf" hidden><input type="file" id="bkf" accept=".json,application/json" hidden>
 <script src="guard.js"></script>
@@ -159,7 +159,7 @@ button.g,button.x{min-width:48px}
 // =====================================================================
 const LS='punchy-v1';                                    // localStorage key (don't change: it holds your punches)
 const OLD=['timecard-balancer-v2','timecard-balancer-v1']; // where Timecard Balancer kept punches before it became Big Punchy
-const VER='0.5.0';
+const VER='0.5.1';
 const DAY_MS=864e5;
 // One function per change to the saved data's shape; its index+1 is the data version
 const MIGRATIONS=[
