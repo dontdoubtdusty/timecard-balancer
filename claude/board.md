@@ -2,6 +2,7 @@
 
 ## Doing
 ## Needs testing
+- **Color bible update** [Accessibility]: built in 0.6.1. Flat copper Ink buttons and top card, shared two-tone focus ring. Check: buttons and the top card in both themes; Tab through the screen to see the ring.
 - **One screen, PTO per day** [High]: 0.6.0, owner's Q&A 2026-12-21. Pushed and live.
   - [ ] Opens on this week only: balance, big Load Paycom PDF button, Do this, every day. Gear opens Settings; phone Back returns.
   - [ ] Your current week's PTO moved onto the right days, and the balance reads the same as 0.5.2 did.
