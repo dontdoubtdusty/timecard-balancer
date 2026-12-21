@@ -13,7 +13,9 @@ Timecard Balancer (claude.ai artifact, then this repo on 2026-11-24); remade as 
   `claude/versioning.md`.
 - Hue: copper, the seventh Big app hue (Main `#b36a3c`, Soft `#dc9566`, Light `#f6e4d6`, Ink `#8f4f26`). Owner's
   choice, 2026-12-20. Out of the Suite, like Big Shiny. Not yet named in the shared block below (it lists eight apps).
-- Tabs: Today (the balance first: the core job), Week, Settings. No push.
+- One screen, no tab bar (owner, 2026-12-21): this week only (balance, big Load Paycom PDF button, Do this, every
+  day, hours card). Settings opens from the header gear, as in the other Big apps. Older weeks are dropped when a new
+  week starts (`ensureWeeks`). The weekly target is `set.target` only. No push.
 - Offline first: fonts in `fonts/` (Fredoka and Nunito, OFL) and pdf.js 3.11.174 in `vendor/pdfjs/` (Apache-2.0) ship
   with the app; `sw.js` saves every app file on install. The only internet use is sync (Firebase, from gstatic.com).
   A new asset goes in the repo and in `APP_FILES` in `sw.js` (bump `VERSION` there), never a CDN link.
@@ -22,12 +24,18 @@ Timecard Balancer (claude.ai artifact, then this repo on 2026-11-24); remade as 
 - Public repo: never commit real punch times, PTO or Paycom exports. Fixtures and samples are made up. The only PDF
   allowed is the fictional `samples/sample-timesheet.pdf`.
 - Test PDF import against `samples/sample-timesheet.pdf` (regenerate from `samples/sample-timesheet.html`, command in
-  its top comment). Expected: week of 11/22 gets 10.50 h PTO (summary 4.20 + 6.30), Thu 11/26 is a holiday ($150.00
+  its top comment); the import only takes this week, so test `parsePaycom` and `splitPto` with a stand-in today of
+  2026-11-28. Expected: week of 11/22 gets 10.50 h PTO (summary 4.20 + 6.30; placed Tue 2.50 h, Wed 8 h), Thu 11/26 is a holiday ($150.00
   is not hours), Tue 11/24 loads In 08:00 / Out 13:30 with No lunch, Mon and Fri load four punches.
-- Paycom PTO is a week lump (`week.pto`): the PDF lists it only in the pay-period summary, so `parsePaycom` places it
-  by weekly total minus punched hours. Holidays (`day.holiday`) credit one day's share and ignore punches.
+- PTO is per day (`day.pto`, minutes; finished days and today only, since 0.6.0, data v2). The PDF lists PTO only in
+  the pay-period summary, so `parsePaycom` finds each week's lump by weekly total minus punched hours and `splitPto`
+  puts it on days: no-punch finished days first, the rest on the shortest worked day. Loading a PDF is a fresh start
+  for this week only (other weeks in it are ignored; no days from this week means nothing changes). Holidays
+  (`day.holiday`) credit one day's share and ignore punches.
 - Gate before a push: `node claude/kit/mobile/tools/app-check.js timecard-balancer --gate --fixtures timecard-balancer/claude/fixtures`
-  (from the GitHub root). Fixtures: Timecard v1 and v2 saves and a Big Punchy v1 save, all fictional.
+  (from the GitHub root). Fixtures: Timecard v1 and v2 saves and a Big Punchy v1 save, all fictional. Since 0.6.0 the
+  fixture check reports their weeks as lost, because they are dated in the past and older weeks are dropped on
+  purpose; check migrations with a stand-in today inside the fixture's week instead (see the 0.6.0 log row).
 
 <!-- BIG APPS SHARED START -->
 ## The Big apps

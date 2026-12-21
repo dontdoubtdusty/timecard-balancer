@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 (2026-12-21)
+- One screen for this week: how far over or under you are, a big Load Paycom PDF button, then when to clock out and every day. Settings is behind the gear.
+- Each finished day and today has its own PTO box. A loaded PDF starts the week fresh and puts its PTO on your days off first.
+- Only this week is kept: older weeks are cleared when a new week starts.
+
 ## 0.5.2 (2026-12-20)
 - Installing now picks up the new copper icon instead of an old saved one.
 

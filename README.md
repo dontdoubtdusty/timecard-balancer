@@ -22,22 +22,24 @@ Uninstall: remove the app from your home screen. Data on that device goes with i
 
 ## Usage
 
-**Today** opens on the minutes you have banked this week, over or under. Under it, **Do this** says when to clock out
-on the day that makes up the difference, or how long a lunch to take; tap a day and **Clock-out time** or **Lunch
-length** to choose. Below that are today's punches: In, Lunch, Back and Out. Dashed times are planned, not punched.
+The app is one screen for this week. It opens on the minutes you have banked, over or under. Under it is the big
+**Load Paycom PDF** button: it starts this week fresh from a Paycom Web Time Sheet export, with punches, holidays
+(`[HLY]`), PTO and No lunch on two-punch days. Other weeks in the PDF are not used.
 
-**Week** shows one week at a time; the arrows switch weeks. Set the week's target and PTO hours, and edit every day's
-punches. Tick **No lunch** on a day you took none: it counts straight from In to Out. Tap **Holiday** on a paid
-holiday: the day counts as a full day's share of the target. **Load Paycom PDF** fills punches from a Paycom Web Time
-Sheet export, marks holidays (`[HLY]`), loads each week's PTO and ticks No lunch on two-punch days.
+**Do this** says when to clock out on the day that makes up the difference, or how long a lunch to take; tap a day and
+**Clock-out time** or **Lunch length** to choose. Below that is every workday: In, Lunch, Back and Out. Dashed times are
+planned, not punched. Finished days and today have a **PTO h** box. Tick **No lunch** on a day you took none: it
+counts straight from In to Out. Tap **Holiday** on a paid holiday: the day counts as a full day's share of the target.
 
-**Settings** holds your usual start time, lunch length, weekly hours and workdays, which plan the open days; the
-look (Auto, Day/Night, Light, Dark); sync; and backups. Everything saves as you type.
+The **gear** at the top right opens Settings: weekly hours, usual start time, lunch length and workdays, which plan
+the open days; the look (Auto, Day/Night, Light, Dark); sync; and backups. Everything saves as you type.
 
 ## Your data
 
 Punches are saved on the device, under one key, with a version, so updates move old data forward instead of losing
-it. Sign in under **Settings > Sync across devices** to keep your phone and computer the same: the newest save wins,
+it. Only this week is kept: when a new week starts, the older weeks are cleared. Since 0.6.0 PTO is saved per day; a
+week's PTO total from an older version is moved onto its days (days with no punches first, the rest on the shortest
+worked day), and each week uses the weekly hours in Settings. Sign in under **Settings > Sync across devices** to keep your phone and computer the same: the newest save wins,
 and a copy it replaced stays on the device so you can restore it. **Download backup** saves everything to a file;
 **Import backup file** restores one (Timecard Balancer backups too).
 
@@ -46,9 +48,11 @@ and a copy it replaced stays on the device so you can restore it. **Download bac
 - Sync keeps the newest save. Editing on two devices at the same moment keeps one edit; the other is a spare in
   Settings, not merged.
 - Load Paycom PDF only reads Paycom Web Time Sheet exports.
-- PTO is one total per week, not per day. Paycom lists PTO only in the pay-period summary, so the app works out each
-  week's share from Paycom's weekly totals.
+- Paycom lists PTO only as a week total, so a loaded PDF puts it on the days: days with no punches first (a full
+  day each), the rest on the shortest worked day. Move it by hand if it belongs elsewhere.
+- PTO can be typed on finished days and today, not on days still to come.
+- Loading a PDF replaces everything typed into this week. A PDF with no days from this week changes nothing.
 - Up to four punches a day (in, lunch out, lunch in, out), Monday to Friday only. Holidays are all-day.
-- Days in the past with no punches count as even, on purpose, so a missing day does not skew the plan. If the week
-  has PTO, those days are assumed to be the PTO days and use it up first.
-- Weeks run Sunday to Saturday; on a weekend, Today shows the coming week.
+- Days in the past with no punches count as even, on purpose, so a missing day does not skew the plan. PTO on such a
+  day counts in full when it is more than a day's share.
+- Weeks run Sunday to Saturday. Past weeks are not kept.

@@ -5,7 +5,7 @@
 <script>/* iPhone and iPad zoom the page in when you tap a box whose text is under 16px, and stay zoomed. maximum-scale stops that; iOS still lets you pinch to zoom. Other phones are left alone, since there it would block pinch zoom. */if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1'</script>
 <meta name="color-scheme" content="light dark">
 <title>Big Punchy</title>
-<link rel="manifest" href="manifest.webmanifest?v=0.5.2">
+<link rel="manifest" href="manifest.webmanifest?v=0.6.0">
 <link rel="icon" type="image/png" href="punchy-192.png">
 <link rel="apple-touch-icon" href="punchy-apple-180.png">
 <meta name="theme-color" content="#fbf8f5" media="(prefers-color-scheme: light)">
@@ -27,7 +27,7 @@
 
 /* ===== Base ===== */
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(900px 440px at 50% -140px,color-mix(in srgb,var(--pc) var(--gl),transparent),transparent 72%) no-repeat,var(--bg);color:var(--tx);font:500 15px/1.45 'Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));overflow-x:clip;-webkit-font-smoothing:antialiased;min-height:100vh}
+body{margin:0;background:radial-gradient(900px 440px at 50% -140px,color-mix(in srgb,var(--pc) var(--gl),transparent),transparent 72%) no-repeat,var(--bg);color:var(--tx);font:500 15px/1.45 'Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));overflow-x:clip;-webkit-font-smoothing:antialiased;min-height:100vh}
 button,input,select{font-family:inherit}input,button,b{font-variant-numeric:tabular-nums}
 main{max-width:560px;margin:0 auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 h2,h3{margin:0 0 10px;font-family:var(--fd);font-weight:600}h2{font-size:20px;letter-spacing:-.2px}h3{font-size:16px}
@@ -59,23 +59,28 @@ input[type=checkbox]:checked{background:var(--dn);border-color:transparent}input
 button{background:linear-gradient(135deg,var(--pc),var(--pc2));color:#fff;border:0;border-radius:14px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 14px -6px color-mix(in srgb,var(--pc) 70%,transparent);transition:transform .25s var(--bounce),filter .1s,background var(--fast)}
 button.g{background:none;color:var(--mu);padding:8px 10px;font-weight:600}button.x{background:none;color:var(--neg);padding:8px 8px;font-weight:600}
 button.bd{border:1px solid var(--bd);color:var(--tx)}
-button.g,button.x,nav button,.seg button,#toast button,.wkb,.tog{box-shadow:none}
+button.g,button.x,.gear,.seg button,#toast button,.tog{box-shadow:none}
 button:is(:active,.prs){transform:scale(.93);filter:brightness(.95);transition-duration:.08s}
 button:disabled{opacity:.4;cursor:default}
 .seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1 1 auto;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:9px 12px;white-space:nowrap}
 .seg button.on{background:linear-gradient(135deg,var(--pc),var(--pc2));border-color:transparent;color:#fff}
 label.lbl{display:grid;gap:4px;font-size:12px;font-weight:800;color:var(--mu);letter-spacing:.4px;text-transform:uppercase;min-width:0}
 
-/* ===== Header & bottom nav ===== */
+/* ===== Header and the Settings gear (same spot as the other Big apps) ===== */
 .top{display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);color:var(--tx);border-bottom:1px solid var(--bd);padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;margin-top:calc(-1 * env(safe-area-inset-top,0px));font:600 20px/1.2 var(--fd);letter-spacing:-.2px;text-align:center}
 .top .tt{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}.top .logo{flex:none;animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .jz{background:linear-gradient(90deg,#dc9566,#b36a3c 55%,#8f4f26);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
 :root[data-theme="dark"] .jz{background-image:linear-gradient(90deg,#f6e4d6,#dc9566)}
 /* Version label: tiny and muted, after the app name. Bump it with every change. */
 .ver{font:600 12px/1 'Nunito',sans-serif;color:var(--mu);opacity:.8;margin-left:5px;letter-spacing:.2px;vertical-align:1px;-webkit-text-fill-color:currentColor}
-nav{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;align-items:center;background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid var(--bd);padding:5px 6px calc(5px + env(safe-area-inset-bottom,0px))}
-nav button{flex:1 1 0;min-width:0;min-height:56px;background:none;color:var(--mu);border-radius:16px;padding:7px 0 5px;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-nav button.on{color:var(--brand)}nav button.on .ni{background:color-mix(in srgb,var(--pc) 15%,transparent)}nav button:is(:active,.prs){transform:none;filter:none}
+.gear{position:absolute;right:6px;bottom:3px;background:none;color:var(--mu);width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:12px}.gear.on{color:var(--brand);background:color-mix(in srgb,var(--brand) 13%,transparent)}
+.top .tt{padding:0 44px}
+/* Narrow phones: the title shrinks so it keeps clear of the gear (the other Big apps do the same) */
+@media(max-width:380px){.top .tt{padding:0 50px 0 0;gap:5px;font-size:16px}.top .logo{width:22px;height:22px}}
+/* Load Paycom PDF: the second biggest thing on the page, right under the balance */
+.pdfbtn{width:100%;min-height:68px;border-radius:22px;font:600 20px/1.2 var(--fd);display:flex;align-items:center;justify-content:center;gap:10px}
+.pdfnote{text-align:center;font-size:13px;margin:-4px 0 2px}
+.ptof{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--mu);letter-spacing:.4px;text-transform:uppercase}.ptof input{width:72px;text-align:center}
 .ni{flex:none;width:48px;height:30px;padding:3px 12px;border-radius:15px;transition:background .25s}
 
 /* ===== Today ===== */
@@ -110,7 +115,7 @@ nav button.on{color:var(--brand)}nav button.on .ni{background:color-mix(in srgb,
 .punches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .dfoot{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-top:10px}
 .info{font-size:14px;color:var(--mu)}.info b{color:var(--tx);font-weight:700}.info .plan{color:var(--brand);font-weight:700}
-.toggles{display:flex;gap:8px;align-items:center;margin-left:auto}
+.toggles{display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
 .nl{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 6px;font-weight:700;font-size:14px;cursor:pointer}
 .tog{min-height:48px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:8px 14px;font-weight:700}
 .tog.on{background:var(--dn);color:var(--card);border-color:transparent}
@@ -123,7 +128,7 @@ nav button.on{color:var(--brand)}nav button.on .ni{background:color-mix(in srgb,
 .flds{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
 
 /* ===== Toast & popup ===== */
-#toast{position:fixed;z-index:30;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);background:var(--tst);color:#fff;border-radius:18px;padding:12px 16px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .18s}
+#toast{position:fixed;z-index:30;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);background:var(--tst);color:#fff;border-radius:18px;padding:12px 16px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .18s}
 #toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 #dlg{position:fixed;inset:0;z-index:35;display:grid;place-items:end center;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));background:rgba(28,14,6,.45);animation:dfade .18s ease-out}
 #dlg[hidden]{display:none}
@@ -141,8 +146,8 @@ button.g,button.x{min-width:48px}
 @media(max-width:340px){.punches{grid-template-columns:repeat(2,minmax(0,1fr))}.stat b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style></head>
-<body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#b36a3c"/><circle cx="16" cy="16" r="12.2" fill="#fff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#b36a3c" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#b36a3c"/></svg><span><span class="jz">Big Punchy</span> Timecard <span class="ver">v0.5.2</span></span></span></header>
-<main id="app"></main><nav id="nav" aria-label="Sections"></nav><div id="toast" role="status" aria-live="polite"></div><div id="dlg" hidden></div>
+<body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#b36a3c"/><circle cx="16" cy="16" r="12.2" fill="#fff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#b36a3c" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#b36a3c"/></svg><span><span class="jz">Big Punchy</span> Timecard <span class="ver">v0.6.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<main id="app"></main><div id="toast" role="status" aria-live="polite"></div><div id="dlg" hidden></div>
 <input type="file" id="pdfIn" accept="application/pdf,.pdf" hidden><input type="file" id="bkf" accept=".json,application/json" hidden>
 <script src="guard.js"></script>
 <script src="feedback.js"></script>
@@ -151,32 +156,45 @@ button.g,button.x{min-width:48px}
 // =====================================================================
 // 1. DATA
 // Everything lives in one object S, saved to localStorage under LS.
-// S = {v, set, active, weeks}
+// S = {v, set, active, weeks}  (only this week is kept: older weeks are dropped when a new week starts)
 //   set:   {theme, since, lastBk, bkSnooze, start ("08:00"), lunch (minutes), days (workdays, 1-5), target (minutes a week)}
-//   active: the week shown on the Week tab (its Sunday, YYYY-MM-DD)
-//   weeks: {Sunday date: {target, adjust (date of the make-up day), method ('out' or 'lunch'), pto (minutes),
-//           days: {date: {in, lout, lin, out ("HH:MM" or null), nolunch, holiday}}}}
+//   active: this week (its Sunday, YYYY-MM-DD)
+//   weeks: {Sunday date: {adjust (date of the make-up day), method ('out' or 'lunch'),
+//           days: {date: {in, lout, lin, out ("HH:MM" or null), nolunch, holiday, pto (minutes)}}}}
+//   The weekly target is set.target (Settings only).
 // =====================================================================
 const LS='punchy-v1';                                    // localStorage key (don't change: it holds your punches)
 const OLD=['timecard-balancer-v2','timecard-balancer-v1']; // where Timecard Balancer kept punches before it became Big Punchy
-const VER='0.5.2';
+const VER='0.6.0';
 const DAY_MS=864e5;
 // One function per change to the saved data's shape; its index+1 is the data version
 const MIGRATIONS=[
  // 1: Timecard Balancer's data ({settings, active, weeks}) becomes Big Punchy's ({v, set, active, weeks})
- s=>{const o=s.settings||{};s.set=Object.assign({theme:'system',since:Date.now()},s.set||{},{start:o.start||'08:00',lunch:o.lunch??30,days:o.days||5,target:2400});delete s.settings;s.weeks=s.weeks||{}}
+ s=>{const o=s.settings||{};s.set=Object.assign({theme:'system',since:Date.now()},s.set||{},{start:o.start||'08:00',lunch:o.lunch??30,days:o.days||5,target:2400});delete s.settings;s.weeks=s.weeks||{}},
+ // 2 (0.6.0): each week's PTO total moves onto its days (days with no punches first, the rest on the shortest worked day);
+ // the weekly target lives in Settings only
+ s=>{Object.entries(s.weeks).forEach(([ws,W])=>{W.days=W.days||{};const m=W.pto||0;delete W.pto;delete W.target;if(m>0)splitPto(ws,W.days,m,s.set)})}
 ];
-let S=null, T='today', DLG=null, TT=0, SVFAIL=0, DAY='';
+let S=null, T='week', DLG=null, TT=0, SVFAIL=0, DAY='';
 
 const seed=()=>({v:MIGRATIONS.length,set:{theme:'system',since:Date.now(),start:'08:00',lunch:30,days:5,target:2400},active:null,weeks:{}});
+// Puts a week's PTO total on its days, up to today: each finished day with no punches gets a day's share first
+// (most likely the days off); what is left goes on the shortest worked day, or on the last day if none was worked
+function splitPto(ws,days,m,st){const T0=tdy(),n=st.days||5,daily=Math.round((st.target||2400)/n);
+ const ds=[];for(let i=1;i<=n;i++){const d=addDays(ws,i);if(d<=T0)ds.push(d)}if(!ds.length)ds.push(addDays(ws,n));
+ const D=d=>days[d]||(days[d]={in:null,lout:null,lin:null,out:null});
+ const punched=d=>{const x=days[d];return!!(x&&(x.in||x.lout||x.lin||x.out))};
+ for(const d of ds){if(m<=0)break;if(d<T0&&!punched(d)&&!(days[d]&&days[d].holiday)){const g=Math.min(daily,m);D(d).pto=(D(d).pto||0)+g;m-=g}}
+ if(m>0){const w=ds.filter(d=>punched(d)&&!days[d].holiday).map(d=>{const x=days[d];return{d,t:pairsMinutes([x.in,x.lout,x.lin,x.out].map(toMin)).tot}});
+  w.sort((a,b)=>a.t-b.t);const d=w.length?w[0].d:ds[ds.length-1];D(d).pto=(D(d).pto||0)+m}}
 const VALID=s=>s&&typeof s=='object'&&!Array.isArray(s)&&s.weeks&&typeof s.weeks=='object'&&s.set&&typeof s.set=='object';
 function migrate(){for(let v=S.v||0;v<MIGRATIONS.length;v++)MIGRATIONS[v](S);S.v=MIGRATIONS.length;
  const t=S.set;if(!t.theme)t.theme='system';if(!t.since)t.since=Date.now();if(!t.start)t.start='08:00';if(!(t.lunch>=0))t.lunch=30;if(!(t.days>=1&&t.days<=5))t.days=5;if(!(t.target>0))t.target=2400}
 // A save that can't be read is copied to <key>-unreadable before the app starts fresh, so the next save can't wipe it out
 function keepUnreadable(k){try{const t=localStorage.getItem(k);if(t!=null)localStorage.setItem(k+'-unreadable',t)}catch(e){}}
-// Reads Timecard Balancer's old save, if there is one; its v1 kept PTO per day, which becomes one total per week
+// Reads Timecard Balancer's old save, if there is one (its v1 kept PTO per day, which Big Punchy does again)
 function readOld(){try{let o=JSON.parse(localStorage.getItem(OLD[0]));if(o&&o.weeks)return o;
- o=JSON.parse(localStorage.getItem(OLD[1]));if(o&&o.weeks){Object.values(o.weeks).forEach(W=>{W.pto=0;Object.values(W.days||{}).forEach(D=>{W.pto+=D.pto||0;delete D.pto})});return o}}catch(e){}return null}
+ o=JSON.parse(localStorage.getItem(OLD[1]));if(o&&o.weeks){Object.values(o.weeks).forEach(W=>{W.pto=0});return o}}catch(e){}return null}
 let MOVED=0;
 function load(){let txt=null;try{txt=localStorage.getItem(LS)}catch(e){}
  if(txt!=null){try{S=JSON.parse(txt)}catch(e){keepUnreadable(LS);S=null}}
@@ -211,7 +229,7 @@ const word=n=>n<0?'under':n>0?'over':'even';
 const mdy=s=>{const d=parseISO(s);return `${d.getMonth()+1}/${d.getDate()}`};
 const longDay=s=>{const d=parseISO(s);return `${FULL[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}`};
 const hrs=m=>+(m/60).toFixed(2);
-const newWeek=()=>({target:S.set.target||2400,adjust:null,method:'out',pto:0,days:{}});
+const newWeek=(method)=>({adjust:null,method:method||'out',days:{}});
 
 function toast(msg,quiet){if(!quiet)window.Feedback&&Feedback.fromToast(msg);const el=document.getElementById('toast');
  el.innerHTML=`<span>${esc(msg)}</span>`;el.classList.add('on');clearTimeout(TT);TT=setTimeout(()=>el.classList.remove('on'),msg.length>80?8000:5000)}
@@ -223,11 +241,10 @@ function workdays(ws){const out=[];for(let i=1;i<=S.set.days;i++)out.push(addDay
 function pairsMinutes(ts){let tot=0,open=false;const v=ts.filter(x=>x!=null);for(let i=0;i<v.length;i+=2){if(v[i+1]==null){open=true;break}tot+=v[i+1]-v[i]}return{tot,open,odd:v.length%2===1}}
 
 // Works out every day of a week: finished days, holidays, and a plan for the open days that lands the week on target.
-// Week PTO is one lump: it first covers past days with no punches (most likely the days off), the rest is banked.
+// PTO is per day and counts like worked time. A finished day with no punches counts as even (or its PTO, if more).
 function compute(ws){
- const W=S.weeks[ws], st=S.set, n=st.days, TODAY=tdy();
- const daily=Math.round(W.target/n);
- let ptoLeft=W.pto||0;
+ const W=S.weeks[ws], st=S.set, n=st.days, TODAY=tdy(), target=st.target;
+ const daily=Math.round(target/n);
  const rows=workdays(ws).map(date=>{
   const D=W.days[date]||(W.days[date]={in:null,lout:null,lin:null,out:null});
   const p={in:toMin(D.in),lout:toMin(D.lout),lin:toMin(D.lin),out:toMin(D.out)};
@@ -240,11 +257,11 @@ function compute(ws){
   if(nolunch&&!D.out&&(D.lin||D.lout)){const k=D.lin?'lin':'lout';D.out=D[k];D[k]=null;p.out=toMin(D.out)}
   if(nolunch){p.lout=null;p.lin=null}
   const any=[p.in,p.lout,p.lin,p.out].some(x=>x!=null);
-  const r={date,D,p,when,daily,nolunch,hol:0};
+  const pto=D.pto||0;
+  const r={date,D,p,when,daily,nolunch,hol:0,pto};
   if(when==='past'&&!any){
-   // No punches on a finished day: counts as even, paid from week PTO when there is some
-   r.cover=Math.min(daily,ptoLeft);ptoLeft-=r.cover;
-   r.worked=daily-r.cover;r.fixed=true;r.blank=true;r.state=r.cover?'pto':'blank';
+   // No punches on a finished day: counts as even; its PTO stands in for the hours (more PTO than a day counts in full)
+   r.worked=Math.max(0,daily-pto);r.fixed=true;r.blank=true;r.state=pto?'pto':'blank';
   }else if(when==='past'||p.out!=null){
    const pm=pairsMinutes([p.in,p.lout,p.lin,p.out]);
    r.worked=pm.tot;r.fixed=true;r.missing=when==='past'&&pm.odd;r.state=r.missing?'miss':'done';
@@ -254,19 +271,21 @@ function compute(ws){
    const lunch=nolunch?0:(p.lout!=null&&p.lin!=null)?p.lin-p.lout:st.lunch;
    r.lunchTaken=nolunch||p.lin!=null;r.lunchStarted=p.lout!=null;
    r.plan={in:pin,lunch,lout:p.lout??null,lin:p.lin??(p.lout!=null?p.lout+lunch:null)};
-   r.plan.out=pin+lunch+daily;
-   r.worked=daily;r.fixed=false;r.state=when==='today'?'today':'plan';
+   // PTO on an open day (today) shortens the hours it needs
+   const need=Math.max(0,daily-pto);
+   r.plan.out=pin+lunch+need;
+   r.worked=need;r.fixed=false;r.state=when==='today'?'today':'plan';
   }
-  r.total=r.worked+(r.cover||0);r.diff=r.total-daily;
+  r.total=r.worked+pto;r.diff=r.total-daily;
   return r;
  });
- const pto=W.pto||0, ptoBank=ptoLeft;
- const banked=rows.filter(r=>r.fixed).reduce((a,r)=>a+r.diff,0)+ptoBank;
+ const pto=rows.reduce((a,r)=>a+(r.holiday?0:r.pto),0);
+ const banked=rows.filter(r=>r.fixed).reduce((a,r)=>a+r.diff,0);
  // Credited so far: real punches plus PTO plus holidays (blank days add nothing here)
  const worked=rows.reduce((a,r)=>a+(r.holiday||r.blank?0:r.fixed?r.worked:pairsMinutes([r.p.in,r.p.lout,r.p.lin,r.p.out]).tot),0);
  const hol=rows.reduce((a,r)=>a+r.hol,0);
  const open=rows.filter(r=>!r.fixed);
- let projected=rows.reduce((a,r)=>a+r.total,0)+ptoBank, gap=W.target-projected, adj=null;
+ let projected=rows.reduce((a,r)=>a+r.total,0), gap=target-projected, adj=null;
  if(open.length){
   adj=open.find(r=>r.date===W.adjust)||open[open.length-1];
   let method=(W.method==='lunch'&&!adj.lunchTaken)?'lunch':'out';
@@ -286,29 +305,30 @@ function compute(ws){
    for(const r of open.slice().reverse()){if(rest>=0)break;if(r!==adj)rest=shift(r,rest)}
   }
  }
- return{W,rows,banked,worked,pto,hol,credited:worked+pto+hol,projected,open,adj,daily,finalDiff:projected-W.target};
+ return{W,rows,banked,worked,pto,hol,credited:worked+pto+hol,projected,open,adj,daily,target,finalDiff:projected-target};
 }
-const weekKeys=()=>Object.keys(S.weeks).sort();
-// Makes sure this week exists (Today always shows it) and the Week tab points at a real week
-function ensureWeeks(){const now=weekStart(tdy());if(!S.weeks[now])S.weeks[now]=newWeek();if(!S.active||!S.weeks[S.active])S.active=now}
-const anyPunch=()=>Object.values(S.weeks).some(W=>Object.values(W.days||{}).some(D=>D.in||D.out||D.lout||D.lin||D.holiday))||Object.values(S.weeks).some(W=>W.pto);
+// Makes sure this week exists and is the only one kept: when a new week starts, the older weeks are dropped (owner, 2026-12-21)
+function ensureWeeks(){const now=weekStart(tdy());let ch=0;
+ Object.keys(S.weeks).forEach(k=>{if(k!==now){delete S.weeks[k];ch=1}});
+ if(!S.weeks[now]){S.weeks[now]=newWeek();ch=1}if(S.active!==now){S.active=now;ch=1}return ch}
+const anyPunch=()=>Object.values(S.weeks).some(W=>Object.values(W.days||{}).some(D=>D.in||D.out||D.lout||D.lin||D.holiday||D.pto));
 
 // =====================================================================
 // 4. VIEWS
 // =====================================================================
 const IC={
- left:'<path d="M15 5l-7 7 7 7"/>', right:'<path d="M9 5l7 7-7 7"/>'};
+ pdf:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/>'};
 const svg=(p,s=22)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 
 // The hero card: banked minutes so far (or the finished week's result), in words as well as numbers
 function hero(c){const fin=!c.open.length,n=fin?c.finalDiff:c.banked,done=c.rows.filter(r=>r.fixed).length;
  return `<section class="hero" aria-label="Balance"><div class="k">${fin?'Week finished':'Banked so far'}</div>
  <div class="big">${signed(n)}<small>min ${n===0?'':word(n)}</small></div>
- <div class="s">${n===0?'Exactly on target':n<0?'Under target':'Over target'}${fin?'':done?` after ${done} finished day${done===1?'':'s'}`:' so far'} · ${fmtHM(c.credited)} of ${fmtHM(c.W.target)} credited</div></section>`}
+ <div class="s">${n===0?'Exactly on target':n<0?'Under target':'Over target'}${fin?'':done?` after ${done} finished day${done===1?'':'s'}`:' so far'} · ${fmtHM(c.credited)} of ${fmtHM(c.target)} credited</div></section>`}
 
 // "Do this": when to clock out (or how long a lunch to take) on the make-up day, with the controls to change it
 function doThis(c){const W=c.W;
- if(!c.open.length)return `<div class="card do"><h2>${c.finalDiff===0?'Landed exactly on target':`Finished ${Math.abs(c.finalDiff)} min ${c.finalDiff<0?'short':'over'}`}</h2><p class="mu">${fmtHM(c.projected)} of ${fmtHM(W.target)}.</p></div>`;
+ if(!c.open.length)return `<div class="card do"><h2>${c.finalDiff===0?'Landed exactly on target':`Finished ${Math.abs(c.finalDiff)} min ${c.finalDiff<0?'short':'over'}`}</h2><p class="mu">${fmtHM(c.projected)} of ${fmtHM(c.target)}.</p></div>`;
  const a=c.adj, dayWord=a.when==='today'?'Today':FULL[parseISO(a.date).getDay()], g=a.gap;
  let head, alt='', warn='';
  if(a.worked<=0){head=`${dayWord}: <b>no hours needed</b>`;alt='PTO and earlier days already cover it.'}
@@ -331,16 +351,15 @@ function doThis(c){const W=c.W;
   <p class="mu" style="margin-top:10px">Week projects to ${fmtHM(c.projected)} (${signed(c.finalDiff)} min).</p></div>`}
 
 // Credited hours: one bar split into worked, PTO and holiday, against the week's target
-function credit(c,editable){const scale=Math.max(c.W.target,c.credited)||1,hDays=c.rows.filter(r=>r.holiday).length;
+function credit(c){const scale=Math.max(c.target,c.credited)||1,hDays=c.rows.filter(r=>r.holiday).length;
  const seg=(k,m)=>m>0?`<i class="${k}" style="width:${(m/scale*100).toFixed(2)}%"></i>`:'';
  return `<div class="card"><h2>Hours this week</h2>
-  <div class="ln"><span><b>${fmtHM(c.credited)}</b> of ${fmtHM(c.W.target)} credited</span><span class="mu">${fmtHM(Math.max(0,c.W.target-c.credited))} to go</span></div>
-  <div class="bar" role="img" aria-label="Worked ${fmtHM(c.worked)}, PTO ${fmtHM(c.pto)}, holiday ${fmtHM(c.hol)} of ${fmtHM(c.W.target)}">${seg('wk',c.worked)}${seg('pt',c.pto)}${seg('hl',c.hol)}</div>
+  <div class="ln"><span><b>${fmtHM(c.credited)}</b> of ${fmtHM(c.target)} credited</span><span class="mu">${fmtHM(Math.max(0,c.target-c.credited))} to go</span></div>
+  <div class="bar" role="img" aria-label="Worked ${fmtHM(c.worked)}, PTO ${fmtHM(c.pto)}, holiday ${fmtHM(c.hol)} of ${fmtHM(c.target)}">${seg('wk',c.worked)}${seg('pt',c.pto)}${seg('hl',c.hol)}</div>
   <div class="stats"><div class="stat"><b>${fmtHM(c.worked)}</b><span><i class="sw wk"></i>Worked</span></div><div class="stat"><b>${fmtHM(c.pto)}</b><span><i class="sw pt"></i>PTO</span></div><div class="stat"><b>${fmtHM(c.hol)}</b><span><i class="sw hl"></i>Holiday${hDays?` (${hDays})`:''}</span></div></div>
-  ${editable?`<div class="flds" style="margin-top:14px"><label class="lbl">Target hours<input type="number" inputmode="decimal" step="0.25" min="0" data-w="target" value="${hrs(c.W.target)}"></label><label class="lbl">PTO hours<input type="number" inputmode="decimal" step="any" min="0" data-w="pto" value="${c.pto?hrs(c.pto):''}" placeholder="0"></label></div>
-   <p class="mu" style="margin-top:8px">${(c.daily/60).toFixed(2)} h a day over ${S.set.days} workday${S.set.days>1?'s':''}. PTO is one total for the week.</p>`:''}</div>`}
+  <p class="mu" style="margin-top:8px">${(c.daily/60).toFixed(2)} h a day over ${S.set.days} workday${S.set.days>1?'s':''}. Weekly hours and workdays are in Settings.</p></div>`}
 
-// One workday: its four punches (planned ones dashed), No lunch and Holiday, and how the day came out
+// One workday: its four punches (planned ones dashed), PTO (finished days and today), No lunch and Holiday, and how the day came out
 function dayCard(r,title){const d=parseISO(r.date),pl=r.plan,v=k=>r.D[k]||'';
  const ph=k=>{if(r.fixed||r.D[k])return'';if(k==='in')return toTime(pl.in);if(k==='out')return toTime(pl.out);
   if(k==='lin'&&pl.lin!=null&&pl.lout!=null)return toTime(pl.lin);return''};
@@ -350,34 +369,23 @@ function dayCard(r,title){const d=parseISO(r.date),pl=r.plan,v=k=>r.D[k]||'';
  const stLab={done:'Done',miss:'Missing punch',today:'Today',plan:'Planned',blank:'Not entered',pto:'PTO',holiday:'Holiday'}[r.state];
  const stCls={done:'done',miss:'miss',holiday:'done',pto:'done'}[r.state]||'';
  const info=r.holiday?`<span class="holline">Holiday: ${fmtHM(r.hol)} credited.</span>`
-  :r.blank?(r.cover?`No punches. <b>${fmtHM(r.cover)}</b> of week PTO used here${r.cover<r.daily?', the rest counted as even':''}.`:'No punches entered, counted as even.')
-  :r.fixed?`Worked <b>${fmtHM(r.worked)}</b> · lunch <b>${lunchTxt}</b>`
+  :r.blank?(r.pto?`No punches. <b>${fmtHM(r.pto)}</b> PTO${r.pto<r.daily?', the rest counted as even':''}.`:'No punches entered, counted as even.')
+  :r.fixed?`Worked <b>${fmtHM(r.worked)}</b> · lunch <b>${lunchTxt}</b>${r.pto?` · PTO <b>${fmtHM(r.pto)}</b>`:''}`
   :r.worked<=0?'<span class="plan">Plan: off, covered by PTO</span>'
   :`<span class="plan">Plan: ${r.nolunch?'no lunch, ':pl.lout==null?`${pl.lunch}-min lunch, `:pl.lin!=null&&!r.lunchTaken?`back by ${fmt12(pl.lin)}, `:''}out ${fmt12(pl.out)}</span>`;
  return `<div class="card${r.when==='today'?' now':''}"><div class="dhead"><h3>${title||FULL[d.getDay()]}<span>${mdy(r.date)}</span></h3>
   <div class="tags"><span class="tag ${stCls}">${stLab}</span>${r.holiday?'':`<span class="tag" aria-label="${Math.abs(r.diff)} minutes ${word(r.diff)} for the day">${signed(r.diff)} min</span>`}</div></div>
   ${r.holiday?'':`<div class="punches">${field('in','In')}${field('lout','Lunch')}${field('lin','Back')}${field('out','Out')}</div>`}
-  <div class="dfoot"><div class="info">${info}</div><div class="toggles">${r.holiday?'':`<label class="nl"><input type="checkbox" data-d="${r.date}" data-k="nolunch"${r.nolunch?' checked':''}>No lunch</label>`}<button class="tog${r.holiday?' on':''}" data-a="hol" data-v="${r.date}" aria-pressed="${!!r.holiday}">Holiday</button></div></div></div>`}
+  <div class="dfoot"><div class="info">${info}</div><div class="toggles">${r.holiday||r.when==='future'?'':`<label class="ptof">PTO h<input type="number" inputmode="decimal" step="any" min="0" data-d="${r.date}" data-k="pto" value="${r.pto?hrs(r.pto):''}" placeholder="0" aria-label="${FULL[d.getDay()]} PTO hours"></label>`}${r.holiday?'':`<label class="nl"><input type="checkbox" data-d="${r.date}" data-k="nolunch"${r.nolunch?' checked':''}>No lunch</label>`}<button class="tog${r.holiday?' on':''}" data-a="hol" data-v="${r.date}" aria-pressed="${!!r.holiday}">Holiday</button></div></div></div>`}
 
-// Today: the balance first (the core job), then what to do, then today's punches
-function vToday(){const ws=weekStart(tdy()),c=compute(ws),today=c.rows.find(r=>r.date===tdy());
- const first=!anyPunch()?`<div class="card"><h2>Start here</h2><p>Type today’s <b>In</b> time below as you punch, or load a Paycom timesheet PDF on the Week tab. The dashed times are a plan that lands your week on target.</p>
-  <div class="row" style="margin-top:10px"><button data-a="pdf">Load Paycom PDF</button></div></div>`:'';
- const dayBit=today?dayCard(today,'Today'):`<div class="card"><h2>No workday today</h2><p class="mu">${tdy()>c.rows[c.rows.length-1].date?'This work week is over. The Week tab has every day.':'Your week starts '+longDay(c.rows[0].date)+'.'} Workdays are set in Settings.</p></div>`;
+// The one screen: the balance first (the core job), then Load Paycom PDF, then what to do, then every workday
+function vWeek(){const c=compute(weekStart(tdy()));
+ const first=!anyPunch()?`<div class="card"><h2>Start here</h2><p>Load your Paycom timesheet PDF above, or type punches into the days below as you go. The dashed times are a plan that lands your week on target.</p></div>`:'';
  return `<div class="hello"><b>${longDay(tdy())}</b><span class="tag">Week of ${mdy(c.rows[0].date)}</span></div>
- ${hero(c)}${doThis(c)}${first}${dayBit}${credit(c,false)}`}
-
-// Week: switch weeks, edit target and PTO, every workday, and the Paycom import
-function vWeek(){const keys=weekKeys(),i=keys.indexOf(S.active),c=compute(S.active),now=weekStart(tdy());
- return `<div class="card"><div class="wkbar"><button class="wkb" data-a="wk" data-v="-1" aria-label="Earlier week"${i<=0?' disabled':''}>${svg(IC.left)}</button>
-  <div><b>Week of ${mdy(c.rows[0].date)}</b><span class="mu">${S.active===now?'This week':S.active<now?'Past week':'Coming week'} · ${signed(c.open.length?c.banked:c.finalDiff)} min ${c.open.length?'banked':'final'}</span></div>
-  <button class="wkb" data-a="wk" data-v="1" aria-label="Later week"${i>=keys.length-1?' disabled':''}>${svg(IC.right)}</button></div></div>
- ${credit(c,true)}
- ${c.rows.map(r=>dayCard(r)).join('')}
- <div class="card"><h2>Paycom timesheet</h2><p class="mu">Load a Paycom Web Time Sheet PDF to fill in punches, holidays and each week’s PTO. No lunch and Holiday ticked by hand are kept.</p>
-  <div class="row" style="margin-top:10px"><button data-a="pdf">Load Paycom PDF</button></div>
-  <div class="row"><button class="g bd" data-a="nextWk">Add next week</button><button class="x" data-a="delWk"${S.active===now?' disabled':''}>Remove this week</button></div>
-  ${S.active===now?'<p class="mu">This week can’t be removed: Today always shows it.</p>':''}</div>`}
+ ${hero(c)}
+ <button class="pdfbtn" data-a="pdf">${svg(IC.pdf,26)}Load Paycom PDF</button>
+ <p class="pdfnote mu">Replaces this week with what the PDF shows.</p>
+ ${doThis(c)}${first}${c.rows.map(r=>dayCard(r,r.when==='today'?'Today':'')).join('')}${credit(c)}`}
 
 // Settings: planning defaults, look, sync, storage and backups
 function vMore(){const st=S.set;
@@ -386,7 +394,7 @@ function vMore(){const st=S.set;
   <label class="lbl">Usual start<input type="time" data-s="start" value="${esc(st.start)}"></label>
   <label class="lbl">Lunch minutes<input type="number" inputmode="numeric" step="1" min="0" data-s="lunch" value="${st.lunch}"></label></div>
   <span class="sec" style="margin-top:14px">Workdays a week</span><div class="seg">${[1,2,3,4,5].map(n=>`<button class="${st.days==n?'on':''}" data-a="days" data-v="${n}" aria-pressed="${st.days==n}">${n}</button>`).join('')}</div>
-  <p class="mu" style="margin-top:8px">Weekly hours is used for new weeks; change one week’s target on the Week tab. Workdays start on Monday.</p></div>
+  <p class="mu" style="margin-top:8px">Weekly hours is the target every week, this one included. Workdays start on Monday.</p></div>
  <div class="card"><h2>Settings</h2><span class="sec">Appearance</span><div class="seg">${[['system','Auto'],['daynight','Day/Night'],['light','Light'],['dark','Dark']].map(([v,l])=>`<button class="${st.theme==v?'on':''}" data-a="theme" data-v="${v}">${l}</button>`).join('')}</div>
   <div style="margin-top:16px">${window.Feedback?Feedback.view(''):''}</div></div>
  ${window.CloudSync?CloudSync.view():''}
@@ -400,9 +408,7 @@ function vMore(){const st=S.set;
 // =====================================================================
 // 5. RENDER & NAVIGATION
 // =====================================================================
-const TABS=[['today','Today',vToday,'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
- ['week','Week',vWeek,'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'],
- ['more','Settings',vMore,'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>']];
+const VIEWS={week:vWeek,more:vMore};
 
 // ---- Minimal DOM diff: update only what changed, so typing focus and scroll stay put ----
 function morphNode(a,b){
@@ -423,18 +429,18 @@ const themeOf=th=>th=='system'?(DARK.matches?'dark':'light'):th=='daynight'?(isN
 let DNT=0;function dnTimer(){clearTimeout(DNT);if(S.set.theme!='daynight')return;const n=new Date(),t=new Date(n),h=n.getHours();t.setHours(h<6?6:h<18?18:30,0,1,0);DNT=setTimeout(R,t-n)}
 
 let RK='';
-// Draws the open tab and the bottom bar; a tab change redraws whole, anything else is patched in place
-function R(){const de=document.documentElement;de.dataset.theme=themeOf(S.set.theme||'system');dnTimer();DAY=tdy();ensureWeeks();
- const key=T+'|'+(T=='week'?S.active:''),full=key!==RK;RK=key;
- patch(document.getElementById('app'),TABS.find(t=>t[0]==T)[2](),full);
- patch(document.getElementById('nav'),TABS.map(t=>`<button class="${T==t[0]?'on':''}"${T==t[0]?' aria-current="page"':''} data-a="tab" data-v="${t[0]}"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t[3]}</svg><span>${t[1]}</span></button>`).join(''));
+// Draws the week or Settings; switching between them redraws whole, anything else is patched in place
+function R(){const de=document.documentElement;de.dataset.theme=themeOf(S.set.theme||'system');dnTimer();DAY=tdy();if(ensureWeeks())save();
+ const key=T+'|'+S.active,full=key!==RK;RK=key;
+ patch(document.getElementById('app'),VIEWS[T](),full);
+ const g=document.getElementById('gear');g.classList.toggle('on',T=='more');g.setAttribute('aria-pressed',T=='more');
  const d=document.getElementById('dlg');if(DLG){patch(d,DLG.html);d.hidden=false}else{d.hidden=true;d.innerHTML=''}
  navSync()}
 function goTab(t){if(T==t){scrollTo({top:0,behavior:'smooth'});return}T=t;R();scrollTo(0,0)}
 
-// ---- Phone back button (the same block as the other Big apps): Settings or Week go back to Today, a popup closes ----
-const navDepth=()=>(T=='today'?0:1)+(DLG?1:0);
-function navUp(){if(DLG){DLG=null;R();return}if(T!='today')goTab('today')}
+// ---- Phone back button (the same block as the other Big apps): Settings goes back to the week, a popup closes ----
+const navDepth=()=>(T=='week'?0:1)+(DLG?1:0);
+function navUp(){if(DLG){DLG=null;R();return}if(T!='week')goTab('week')}
 let HD=0,HPOP=0;
 function navSync(){if(HPOP)return;const d=navDepth();
  if(d>HD){const ua=navigator.userActivation;if(ua&&!ua.isActive)return;try{while(HD<d){history.pushState({nav:HD+1},'');HD++}}catch(_){}}
@@ -450,23 +456,18 @@ function ask(title,text,okLabel,ok,danger){DLG={ok,html:`<div class="dbox" role=
 // =====================================================================
 // 6. ACTIONS (buttons with data-a="name" call A.name(dataset, element))
 // =====================================================================
-const W=()=>S.weeks[S.active], CUR=()=>S.weeks[weekStart(tdy())];
-// The week a Today-tab control belongs to: Today always works on this week, the Week tab on the week shown
-const WT=()=>T=='today'?CUR():W();
+const CUR=()=>S.weeks[weekStart(tdy())];
 const A={
- tab:d=>goTab(d.v),
- adj:d=>{WT().adjust=d.v;save();R()},
- meth:(d,b)=>{if(b.disabled)return;WT().method=d.v;save();R()},
+ gear:()=>goTab(T=='more'?'week':'more'),
+ adj:d=>{CUR().adjust=d.v;save();R()},
+ meth:(d,b)=>{if(b.disabled)return;CUR().method=d.v;save();R()},
  hol:d=>{const wk=S.weeks[weekStart(d.v)];const D=wk.days[d.v]||(wk.days[d.v]={});D.holiday=!D.holiday;save();R()},
- wk:d=>{const k=weekKeys(),i=k.indexOf(S.active)+ +d.v;if(k[i]){S.active=k[i];save();R()}},
- nextWk:()=>{const k=weekKeys(),last=k[k.length-1],n=addDays(last<weekStart(tdy())?weekStart(tdy()):last,7);S.weeks[n]=newWeek();S.active=n;save();R();toast('Added the week of '+mdy(addDays(n,1)))},
- delWk:()=>{const k=S.active;ask('Remove this week?',`The week of ${mdy(addDays(k,1))} and all its punches will be removed from this device${window.CloudSync?' and synced devices':''}.`,'Remove week',()=>{delete S.weeks[k];S.active=null;ensureWeeks();save();toast('Week removed')},true)},
  days:d=>{S.set.days=+d.v;save();R()},
  theme:d=>{S.set.theme=d.v;save();R()},
  pdf:()=>document.getElementById('pdfIn').click(),
  pickFile:()=>document.getElementById('bkf').click(),
  share:shareData, export:exportData,
- reset:()=>ask('Erase everything?','Every week, punch and setting on this device is erased. This can’t be undone.','Erase all data',()=>{S=seed();save();T='today';toast('All data erased')},true),
+ reset:()=>ask('Erase everything?','Every punch and setting on this device is erased. This can’t be undone.','Erase all data',()=>{S=seed();save();T='week';toast('All data erased')},true),
  dlgOk:()=>{const f=DLG&&DLG.ok;DLG=null;f&&f();R()},
  dlgNo:()=>{DLG=null;R()}
 };
@@ -474,15 +475,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 document.getElementById('dlg').addEventListener('click',e=>{if(e.target.id=='dlg'){DLG=null;R()}});   // tap outside the popup to cancel
 document.addEventListener('keydown',e=>{if(DLG&&e.key=='Escape'){DLG=null;R()}});
 
-// Typing in a field: punches, No lunch, a week's target or PTO, and the planning settings
+// Typing in a field: punches, PTO, No lunch, and the planning settings
 document.addEventListener('change',e=>{const el=e.target;
  if(el.id=='pdfIn')return loadPdf(el);
  if(el.id=='bkf')return importFile(el);
  if(el.dataset.d){const wk=S.weeks[weekStart(el.dataset.d)];if(!wk)return;const D=wk.days[el.dataset.d]||(wk.days[el.dataset.d]={});
   if(el.dataset.k=='nolunch')D.nolunch=el.checked;
+  else if(el.dataset.k=='pto'){const h=parseFloat(el.value);D.pto=h>0?Math.round(h*60):0}
   else D[el.dataset.k]=el.value||null;   // a planned value left alone never becomes a punch; any edit does
   save();R();return}
- if(el.dataset.w){const h=parseFloat(el.value);if(el.dataset.w=='target'){if(h>0)W().target=Math.round(h*60)}else W().pto=h>0?Math.round(h*60):0;save();R();return}
  if(el.dataset.s){const s=el.dataset.s,v=el.value;
   if(s=='start'&&v)S.set.start=v;else if(s=='lunch'&&parseInt(v)>=0)S.set.lunch=parseInt(v);else if(s=='target'&&parseFloat(v)>0)S.set.target=Math.round(parseFloat(v)*60);
   save();R()}});
@@ -501,7 +502,7 @@ function importFile(inp){const f=inp.files&&inp.files[0];inp.value='';if(!f)retu
  r.onerror=()=>toast('Couldn’t read that file.');r.readAsText(f)}
 
 // =====================================================================
-// 8. PAYCOM PDF IMPORT: fills punches, holidays and week PTO from a Paycom Web Time Sheet export
+// 8. PAYCOM PDF IMPORT: a fresh start for this week from a Paycom Web Time Sheet export (punches, holidays, PTO)
 // =====================================================================
 // Loads the PDF reader that ships with the app (vendor/pdfjs), so importing works offline
 function loadPdfJs(){return new Promise((res,rej)=>{if(window.pdfjsLib)return res(window.pdfjsLib);
@@ -566,17 +567,18 @@ async function loadPdf(inp){const f=inp.files[0];inp.value='';if(!f)return;
   let text='';for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const c=await pg.getTextContent();text+=' '+c.items.map(x=>x.str).join(' ')}
   const P=parsePaycom(text),days=P.days.filter(d=>{const g=parseISO(d.date).getDay();return g>0&&g<6});
   if(!days.length)throw new Error('Couldn’t find any timesheet rows in that PDF. It should be a Paycom Web Time Sheet export.');
-  const wk=ws=>S.weeks[ws]||(S.weeks[ws]=newWeek());
-  // Punches come from the PDF; No lunch and Holiday ticked by hand are kept
-  days.forEach(d=>{const Wk=wk(weekStart(d.date)),old=Wk.days[d.date]||{};
-   Wk.days[d.date]={in:d.in,lout:d.lout,lin:d.lin,out:d.out,nolunch:!!(d.nolunch||old.nolunch),holiday:!!(d.holiday||old.holiday)}});
-  // PTO from the PDF replaces the week's PTO; weeks without PTO in the PDF keep what was typed in
-  let ptoSeen=0;Object.entries(P.pto).forEach(([ws,m])=>{if(m>0){wk(ws).pto=m;ptoSeen+=m}});
-  S.active=weekStart(days[days.length-1].date);save();if(T=='more')T='week';R();
-  const hols=days.filter(d=>d.holiday).length,lost=(P.ptoTotal||0)-ptoSeen;
-  toast(`Loaded ${days.length} weekdays, ${mdy(days[0].date)} to ${mdy(days[days.length-1].date)}.`
-   +(ptoSeen?` PTO ${hrs(ptoSeen)} h.`:'')+(hols?` ${hols} holiday${hols>1?'s':''}.`:'')
-   +(lost>5?` ${hrs(lost)} h PTO found but its week is unclear; type it into PTO on the right week.`:''));
+  // Fresh start (owner, 2026-12-21): this week is cleared and filled from the PDF; other weeks in the PDF are not used
+  const now=weekStart(tdy()),mine=days.filter(d=>weekStart(d.date)===now);
+  if(!mine.length)throw new Error(`That PDF has no days from this week (week of ${mdy(addDays(now,1))}), so nothing changed.`);
+  const Wk=S.weeks[now]=newWeek(CUR()&&CUR().method);
+  mine.forEach(d=>{Wk.days[d.date]={in:d.in,lout:d.lout,lin:d.lin,out:d.out,nolunch:!!d.nolunch,holiday:!!d.holiday}});
+  // The PDF gives PTO as one total for the week: put it on the days
+  const pto=P.pto[now]||0;if(pto>0)splitPto(now,Wk.days,pto,S.set);
+  T='week';save();R();scrollTo(0,0);
+  const hols=mine.filter(d=>d.holiday).length,unplaced=P.ptoTotal&&!Object.keys(P.pto).length;
+  toast(`This week loaded from the PDF: ${mine.length} day${mine.length>1?'s':''}, ${mdy(mine[0].date)} to ${mdy(mine[mine.length-1].date)}.`
+   +(pto?` PTO ${hrs(pto)} h.`:'')+(hols?` ${hols} holiday${hols>1?'s':''}.`:'')
+   +(unplaced?` ${hrs(P.ptoTotal)} h PTO found but its week is unclear; type it into the right day.`:''));
  }catch(err){window.Guard&&Guard.note('PDF import: '+(err&&err.message));toast(err.message||'That PDF couldn’t be read.')}}
 
 // =====================================================================
