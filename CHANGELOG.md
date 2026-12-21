@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.2 (2026-12-21)
+- Punch times sit two by two on phones (In and Lunch, then Back and Out), so each time has room. Wider screens keep all four in a row.
+
 ## 0.6.1 (2026-12-21)
 - Buttons, the picked option and the top card are flat copper Ink, so white text passes (the lighter copper end was 4.16:1).
 - One shared two-tone focus ring replaces the field glow, so it shows on every background.
