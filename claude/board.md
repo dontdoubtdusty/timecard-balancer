@@ -2,7 +2,7 @@
 
 ## Doing
 ## Needs testing
-- **One screen, PTO per day** [High]: 0.6.0, owner's Q&A 2026-12-21. Not committed or pushed.
+- **One screen, PTO per day** [High]: 0.6.0, owner's Q&A 2026-12-21. Pushed and live.
   - [ ] Opens on this week only: balance, big Load Paycom PDF button, Do this, every day. Gear opens Settings; phone Back returns.
   - [ ] Your current week's PTO moved onto the right days, and the balance reads the same as 0.5.2 did.
   - [ ] Load a real Paycom PDF: this week starts fresh, PTO lands on your days off, holidays and No lunch come in.

@@ -33,9 +33,9 @@ Timecard Balancer (claude.ai artifact, then this repo on 2026-11-24); remade as 
   for this week only (other weeks in it are ignored; no days from this week means nothing changes). Holidays
   (`day.holiday`) credit one day's share and ignore punches.
 - Gate before a push: `node claude/kit/mobile/tools/app-check.js timecard-balancer --gate --fixtures timecard-balancer/claude/fixtures`
-  (from the GitHub root). Fixtures: Timecard v1 and v2 saves and a Big Punchy v1 save, all fictional. Since 0.6.0 the
-  fixture check reports their weeks as lost, because they are dated in the past and older weeks are dropped on
-  purpose; check migrations with a stand-in today inside the fixture's week instead (see the 0.6.0 log row).
+  (from the GitHub root). Fixtures: Timecard v1 and v2 saves and a Big Punchy v1 save, all fictional. Since 0.6.0 each
+  fixture carries `"__appCheck": {"today": ...}`, a day in its week, so the check runs with the clock set there (older
+  weeks are dropped on purpose). A new fixture needs one too.
 
 <!-- BIG APPS SHARED START -->
 ## The Big apps
