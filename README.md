@@ -24,7 +24,8 @@ Uninstall: remove the app from your home screen. Data on that device goes with i
 
 The app is one screen for this week. It opens on the minutes you have banked, over or under. Under it is the big
 **Load Paycom PDF** button: it starts this week fresh from a Paycom Web Time Sheet export, with punches, holidays
-(`[HLY]`), PTO and No lunch on two-punch days. Other weeks in the PDF are not used.
+(`[HLY]`), PTO and No lunch on two-punch days. Other weeks in the PDF are not used. With the app installed on your phone, you can also
+share the PDF straight to **Big Punchy** from your email or files (it's in the Share menu).
 
 **Do this** says when to clock out on the day that makes up the difference, or how long a lunch to take; tap a day and
 **Clock-out time** or **Lunch length** to choose. Below that is every workday: In, Lunch, Back and Out. Dashed times are
@@ -32,7 +33,7 @@ planned, not punched. Finished days and today have a **PTO h** box. Tick **No lu
 counts straight from In to Out. Tap **Holiday** on a paid holiday: the day counts as a full day's share of the target.
 
 The **gear** at the top right opens Settings: weekly hours, usual start time, lunch length and workdays, which plan
-the open days; the look (Auto, Day/Night, Light, Dark); sync; and backups. Everything saves as you type.
+the open days; the look (Auto, Day/Night, Light, Dark); sync; backups; and **Download this week as a spreadsheet (CSV)**. Everything saves as you type.
 
 ## Your data
 

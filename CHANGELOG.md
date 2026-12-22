@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 (2026-12-21)
+- Opens faster on a weak signal: if the internet hasn't answered within 1.5 seconds, the app opens from the copy saved on your phone (it used to wait as long as the signal took). A newer version still shows up the next time it loads.
+- Opens to your last screen at once: the app shows how its start screen looked last time while it loads, then the real one replaces it. On a weak signal Big Minty's screen filled in at 1.6 seconds instead of 3.1.
+- **Share a Paycom PDF straight to Big Punchy**: with the app installed, it shows in your phone's Share menu for PDFs. Share the timesheet from your email or files and it loads, the same as Load Paycom PDF.
+- **Download this week as a spreadsheet (CSV)** in Settings: each workday's punches, punched hours, PTO, counted hours and minutes over or under.
+
 ## 0.6.2 (2026-12-21)
 - Punch times sit two by two on phones (In and Lunch, then Back and Out), so each time has room. Wider screens keep all four in a row.
 

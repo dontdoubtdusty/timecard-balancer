@@ -2,6 +2,7 @@
 
 ## Doing
 ## Needs testing
+- **Small pieces, 0.7.0** [Catch Up S1-S3, S17]: built, not pushed. On the phone, after installing the new version: share the Paycom PDF from Gmail or Files and pick Big Punchy (it only shows in the Share menu once the installed app has the new manifest; reinstall if not). Settings > Download this week (CSV). Open it on a weak signal (it should open from the phone in about 1.5 s), and close and reopen: the start screen should be there at once.
 - **Color bible update** [Accessibility]: built in 0.6.1. Flat copper Ink buttons and top card, shared two-tone focus ring. Check: buttons and the top card in both themes; Tab through the screen to see the ring.
 - **One screen, PTO per day** [High]: 0.6.0, owner's Q&A 2026-12-21. Pushed and live.
   - [x] Opens on this week only: balance, big Load Paycom PDF button, Do this, every day. Gear opens Settings; phone Back returns. (Owner, phone, 2026-12-21: passed.)

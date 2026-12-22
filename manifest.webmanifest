@@ -6,6 +6,12 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
+  "share_target": {
+    "action": "./?share-target",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": { "files": [{ "name": "pdf", "accept": ["application/pdf", ".pdf"] }] }
+  },
   "background_color": "#fbf8f5",
   "theme_color": "#fbf8f5",
   "icons": [

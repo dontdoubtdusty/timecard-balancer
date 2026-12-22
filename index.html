@@ -149,12 +149,14 @@ button.g,button.x{min-width:48px}
 @media(max-width:340px){.stat b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style></head>
-<body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#b36a3c"/><circle cx="16" cy="16" r="12.2" fill="#fff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#b36a3c" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#b36a3c"/></svg><span><span class="jz">Big Punchy</span> Timecard <span class="ver">v0.6.2</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#b36a3c"/><circle cx="16" cy="16" r="12.2" fill="#fff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#b36a3c" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#b36a3c"/></svg><span><span class="jz">Big Punchy</span> Timecard <span class="ver">v0.7.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <main id="app"></main><div id="toast" role="status" aria-live="polite"></div><div id="dlg" hidden></div>
 <input type="file" id="pdfIn" accept="application/pdf,.pdf" hidden><input type="file" id="bkf" accept=".json,application/json" hidden>
+<script>/* Shows the start screen as it looked last time at once, before the app's code has loaded (saved by Guard.snap); the app's first draw replaces it */(function(){try{var q=JSON.parse(localStorage.getItem('punchy-v1-snap')),d=document.documentElement,v=document.querySelector('.ver');if(q&&v&&q.v==v.textContent){if(q.t)d.dataset.theme=q.t;if(q.s)d.setAttribute('style',q.s);document.body.className=q.b||'';for(var i in q.h){var n=document.getElementById(i);if(n)n.innerHTML=q.h[i]}}}catch(e){}})()</script>
 <script src="guard.js"></script>
 <script src="feedback.js"></script>
 <script src="sync.js"></script>
+<script src="csv.js"></script>
 <script>
 // =====================================================================
 // 1. DATA
@@ -168,7 +170,7 @@ button.g,button.x{min-width:48px}
 // =====================================================================
 const LS='punchy-v1';                                    // localStorage key (don't change: it holds your punches)
 const OLD=['timecard-balancer-v2','timecard-balancer-v1']; // where Timecard Balancer kept punches before it became Big Punchy
-const VER='0.6.2';
+const VER='0.7.0';
 const DAY_MS=864e5;
 // One function per change to the saved data's shape; its index+1 is the data version
 const MIGRATIONS=[
@@ -406,6 +408,7 @@ function vMore(){const st=S.set;
   <p class="mu" style="font-weight:700;margin-top:8px">${st.lastBk?'Last backup: '+longDay(iso(new Date(st.lastBk))):'No backup yet.'}</p>
   <div class="row" style="margin-top:8px"><button data-a="share">Share backup</button><button data-a="export">Download backup</button></div>
   <div class="row"><button class="g bd" data-a="pickFile">Import backup file</button></div>
+  ${window.CSV?'<div class="row"><button class="g bd" data-a="weekCsv">Download this week as a spreadsheet (CSV)</button></div>':''}
   <div class="row" style="justify-content:center;margin-top:8px"><button class="x" style="flex:none" data-a="reset">Erase all data</button></div></div>`}
 
 // =====================================================================
@@ -438,7 +441,9 @@ function R(){const de=document.documentElement;de.dataset.theme=themeOf(S.set.th
  patch(document.getElementById('app'),VIEWS[T](),full);
  const g=document.getElementById('gear');g.classList.toggle('on',T=='more');g.setAttribute('aria-pressed',T=='more');
  const d=document.getElementById('dlg');if(DLG){patch(d,DLG.html);d.hidden=false}else{d.hidden=true;d.innerHTML=''}
- navSync()}
+ navSync();
+ // Snapshot of the week, shown at once on the next open (guard.js)
+ window.Guard&&Guard.snap&&Guard.snap(LS,['app'],()=>T=='week'&&!DLG)}
 function goTab(t){if(T==t){scrollTo({top:0,behavior:'smooth'});return}T=t;R();scrollTo(0,0)}
 
 // ---- Phone back button (the same block as the other Big apps): Settings goes back to the week, a popup closes ----
@@ -468,6 +473,7 @@ const A={
  days:d=>{S.set.days=+d.v;save();R()},
  theme:d=>{S.set.theme=d.v;save();R()},
  pdf:()=>document.getElementById('pdfIn').click(),
+ weekCsv:()=>{const ws=weekStart(tdy()),n=CSV.save('big-punchy-week-of-'+addDays(ws,1),['Date','Day','In','Lunch out','Lunch in','Out','Status','Punched hours','PTO hours','Counted hours','Over or under (minutes)'],weekRows(ws));toast('Downloaded '+n+' day'+(n==1?'':'s'))},
  pickFile:()=>document.getElementById('bkf').click(),
  share:shareData, export:exportData,
  reset:()=>ask('Erase everything?','Every punch and setting on this device is erased. This can’t be undone.','Erase all data',()=>{S=seed();save();T='week';toast('All data erased')},true),
@@ -562,7 +568,14 @@ function parsePaycom(text){
  }
  return{days,pto:rest,ptoTotal};
 }
-async function loadPdf(inp){const f=inp.files[0];inp.value='';if(!f)return;
+// This week as spreadsheet rows, one per workday (Catch Up S3). Times are as punched; an unfinished day has no
+// counted hours yet (the plan's dashed times are left out).
+function weekRows(ws){return compute(ws).rows.map(r=>{const D=r.D,act=pairsMinutes([r.p.in,r.p.lout,r.p.lin,r.p.out]).tot;
+ const st=r.holiday?'Holiday':r.state=='blank'?'No punches (counted even)':r.state=='pto'?'PTO only':r.missing?'Missing a punch':r.fixed?'Done':'Not finished';
+ return [r.date,parseISO(r.date).toLocaleDateString('en-US',{weekday:'long'}),D.in||'',r.nolunch?'':D.lout||'',r.nolunch?'':D.lin||'',D.out||'',st+(r.nolunch&&!r.holiday?', no lunch':''),r.holiday?0:hrs(act),r.holiday?0:hrs(r.pto||0),r.fixed?hrs(r.total):'',r.fixed?r.diff:'']})}
+async function loadPdf(inp){const f=inp.files[0];inp.value='';if(!f)return;return loadPdfFile(f)}
+// A Paycom PDF from the file picker, or shared to the app from another app's Share menu (see sharedPdf)
+async function loadPdfFile(f){
  try{
   toast('Reading '+f.name+'…');
   const lib=await loadPdfJs();
@@ -584,6 +597,17 @@ async function loadPdf(inp){const f=inp.files[0];inp.value='';if(!f)return;
    +(unplaced?` ${hrs(P.ptoTotal)} h PTO found but its week is unclear; type it into the right day.`:''));
  }catch(err){window.Guard&&Guard.note('PDF import: '+(err&&err.message));toast(err.message||'That PDF couldn’t be read.')}}
 
+// ---- A PDF shared to Big Punchy (Catch Up S17) ----
+// On a phone where Big Punchy is installed, it shows in the Share menu for PDFs (manifest share_target). The offline
+// helper (sw.js) catches the shared file, keeps it for a moment in the 'punchy-share' cache and opens ./?shared=1,
+// where this picks it up and loads it like Load Paycom PDF.
+async function sharedPdf(){if(!/[?&]shared=1/.test(location.search))return;history.replaceState(null,'',location.pathname);
+ try{const c=await caches.open('punchy-share'),r=await c.match('shared-pdf');if(!r){toast('The shared file didn’t arrive. Try Load Paycom PDF instead.');return}
+  const name=decodeURIComponent(r.headers.get('x-name')||'shared.pdf'),b=await r.blob();await c.delete('shared-pdf');
+  if(!/pdf/i.test(b.type)&&!/\.pdf$/i.test(name)){toast('That isn’t a PDF. Share the Paycom timesheet PDF.');return}
+  T='week';R();await loadPdfFile(new File([b],name,{type:'application/pdf'}))}
+ catch(e){window.Guard&&Guard.note('shared PDF: '+(e&&e.message));toast('The shared file couldn’t be opened. Try Load Paycom PDF instead.')}}
+
 // =====================================================================
 // 9. START
 // =====================================================================
@@ -593,6 +617,7 @@ let KEPT=0;const keepStore=()=>{if(!KEPT&&window.Guard){KEPT=1;Guard.keep()}};
 if(window.Guard)Guard.version=VER;
 load();try{if(localStorage.getItem(LS)!=null)keepStore();else window.Guard&&Guard.check()}catch(e){}
 R();
+sharedPdf();
 if(MOVED)setTimeout(()=>toast('Timecard Balancer is now Big Punchy. Your punches came along.',1),400);
 // A new day (or coming back to the app) redraws, so Today, the plan and past days stay current
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&DAY!=tdy())R()});
