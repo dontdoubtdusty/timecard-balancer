@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1 (2026-12-22)
+- If the app is open twice (the installed app and a browser tab, or inside Big Juicy Suite), a change made in one no longer gets wiped out when the other saves: each picks up the other's changes.
+- App updates no longer download the PDF reader again (about 1.4 MB less each time); it is kept on your phone until it changes.
+
 ## 0.7.0 (2026-12-21)
 - Opens faster on a weak signal: if the internet hasn't answered within 1.5 seconds, the app opens from the copy saved on your phone (it used to wait as long as the signal took). A newer version still shows up the next time it loads.
 - Opens to your last screen at once: the app shows how its start screen looked last time while it loads, then the real one replaces it. On a weak signal Big Minty's screen filled in at 1.6 seconds instead of 3.1.
