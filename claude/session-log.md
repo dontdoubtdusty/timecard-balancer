@@ -4,7 +4,6 @@ One row per session, newest at the bottom. Open reminders at the top; drop them 
 
 ## Open reminders
 - [S] Phone-test Share-menu PDF and week CSV, 0.7.0 (board, Needs testing); reinstall if Punchy is missing from the Share menu.
-- Big Punchy 0.5.1 is live: check it on the phone (board, Needs testing). Reinstall to get the outline icon; sync or back up first.
 
 ## Sessions
 | # | Date | Version | Done | Next |
@@ -20,4 +19,5 @@ One row per session, newest at the bottom. Open reminders at the top; drop them 
 | 9 | 2026-12-21 | 0.6.0 | Owner's Q&A: one screen for this week (no tab bar, no week switching, PDF to PDF), Settings behind the header gear like the other Big apps, big Load Paycom PDF button right under the balance, PTO box per finished day and today, PDF load is a fresh start for this week, PTO split on no-punch days first then the shortest worked day, older weeks dropped at a new week, target in Settings only. Data v2 (`MIGRATIONS[1]`, `splitPto`). Checks: node harness with a stand-in clock (scratchpad, not kept): fixtures keep this week's punches and PTO, balances match 0.5.2 except the v1 fixture's 38 h week (target now from Settings), sample PDF gives 10.50 h PTO (Tue 2.50 h, Wed 8 h), holiday, No lunch, fresh start, a PDF from another week changes nothing. app-check with a this-week save: PASS, 320 px header fixed; the gate's fixture check failed at first (dated fixtures, old weeks dropped); owner picked a pretend date: app-check reads `"__appCheck": {"today"}` from a fixture and sets the page clock (kit README updated), the three fixtures carry their week's day, gate PASS. Committed and pushed. | Owner tries it on the phone (board); new README screenshot. |
 | 10 | 2026-12-21 | 0.6.2 | Leaders comparison (all five pillars, speed, coding tricks) covered this app; Catch Up App Upgrade Plan card added to its board with its lines. No app code changed. | Owner decides the rest of the plan's lines (root claude/kit/mobile/catch-up-app-upgrade-plan.md); build approved ones heaviest first after the Connie fixes. |
 | 11 | 2026-12-21 | 0.7.0 | 0.7.0 live: Paycom PDF from the Share menu, week CSV, weak-signal opening, snapshot (Catch Up S1-S3, S17). | Test on the phone (board's Needs testing card); then the next plan or a rest. |
+| 12 | 2026-12-22 | 0.7.1 | Test scripts that start Edge now delete the throwaway browser profile on exit, with retries (leftovers had filled C:). Ran after the change: pass, nothing left behind. Pushed (3c8f010); no app change. | Nothing from this. |
 | 10 | 2026-12-21 | 0.6.1 | Color bible update 0.6.1: flat copper Ink fills, shared focus ring, palette block with text tokens. a11y-check CLEAN; app-check --gate PASS. |
