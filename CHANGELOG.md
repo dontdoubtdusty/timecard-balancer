@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.0 (2026-12-23)
+- New icon: a copper slice with white clock hands.
+
 ## 0.7.1 (2026-12-22)
 - If the app is open twice (the installed app and a browser tab, or inside Big Juicy Suite), a change made in one no longer gets wiped out when the other saves: each picks up the other's changes.
 - App updates no longer download the PDF reader again (about 1.4 MB less each time); it is kept on your phone until it changes.
