@@ -3,7 +3,7 @@
 One row per session, newest at the bottom. Open reminders at the top; drop them when done.
 
 ## Open reminders
-- [S] Phone-test Share-menu PDF and week CSV, 0.7.0 (board, Needs testing); reinstall if Punchy is missing from the Share menu.
+- [S] Test sync on two devices (board, Needs testing). The other phone checks passed (owner, 2026-12-24).
 
 ## Sessions
 | # | Date | Version | Done | Next |
