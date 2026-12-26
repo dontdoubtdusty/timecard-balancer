@@ -10,7 +10,7 @@ Timecard Balancer (claude.ai artifact, then this repo on 2026-11-24); remade as 
 - Storage key `punchy-v1`. On first open it reads Timecard Balancer's `timecard-balancer-v2` (or `-v1`) and migrates it
   (`MIGRATIONS[0]`); the old key is left in place, untouched. Sync app name: `timecard` (`users/{uid}/apps/timecard`).
 - Version: `<span class="ver">` in the header of `index.html`, and `VER` in its script (Guard's error log). Rules in
-  `claude/versioning.md`.
+  `../claude/versioning.md`.
 - Hue: copper, the seventh Big app hue (Main `#b36a3c`, Soft `#dc9566`, Light `#f6e4d6`, Ink `#8f4f26`). Owner's
   choice, 2026-12-20. Out of the Suite, like Big Shiny. Not yet named in the shared block below (it lists eight apps).
 - One screen, no tab bar (owner, 2026-12-21): this week only (balance, big Load Paycom PDF button, Do this, every
