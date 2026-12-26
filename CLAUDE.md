@@ -12,7 +12,7 @@ Timecard Balancer (claude.ai artifact, then this repo on 2026-11-24); remade as 
 - Version: `<span class="ver">` in the header of `index.html`, and `VER` in its script (Guard's error log). Rules in
   `../claude/versioning.md`.
 - Hue: copper, the seventh Big app hue (Main `#b36a3c`, Soft `#dc9566`, Light `#f6e4d6`, Ink `#8f4f26`). Owner's
-  choice, 2026-12-20. Out of the Suite, like Big Shiny. Not yet named in the shared block below (it lists eight apps).
+  choice, 2026-12-20. Out of the Suite, like Big Shiny.
 - One screen, no tab bar (owner, 2026-12-21): this week only (balance, big Load Paycom PDF button, Do this, every
   day, hours card). Settings opens from the header gear, as in the other Big apps. Older weeks are dropped when a new
   week starts (`ensureWeeks`). The weekly target is `set.target` only. No push.
@@ -39,9 +39,13 @@ Timecard Balancer (claude.ai artifact, then this repo on 2026-11-24); remade as 
 
 <!-- BIG APPS SHARED START -->
 ## The Big apps
-One of eight single-file web apps (budget, cooking, diet, reminders, cleaning, habits, backroom-cleanup in the Home
-Projects folder, and suite, which shows six of them in one place; Big Shiny (cleaning) stays out of the Suite). Each is `index.html` with no build step and no server, installed as a PWA from GitHub Pages
-(`dontdoubtdusty.github.io/<repo>/`), with `sw.js`, `manifest.webmanifest`, `sync.js` and `feedback.js`.
+One of ten single-file web apps: budget, cooking, diet, reminders, habits and backroom-cleanup (in the Home Projects
+folder) are shown together in the suite; cleaning (Big Shiny), timecard-balancer (Big Punchy) and goldie (Big Goldie) are
+work apps outside it. Each is `index.html` with no build step and no server, installed as a PWA from GitHub Pages
+(`dontdoubtdusty.github.io/<repo>/`), with `sw.js`, `manifest.webmanifest`, `sync.js` and `feedback.js`. Big Bell
+(big-bell), a test app for notifications at its own address, shares only `guard.js`, `net.js` and the look.
+Little Jar (little-jar), a small personal app, belongs on this list too (owner, 2026-12-26): it has the look, `guard.js`,
+`net.js` and `feedback.js`, and is in the Suite's one-file backup, but it has no sync and is not in the Suite.
 
 When the GitHub root (`D:\My Documents\rpret\GitHub`) is present, its `CLAUDE.md` applies too and wins where this
 block is silent; the app kit there (`claude/kit/mobile/README.md`) holds the full rules and the check tools. This
@@ -59,11 +63,14 @@ block is for a session that has only this repo.
 - Every push is a release: GitHub Pages serves it and `sw.js` loads it on the next online open. Check before pushing.
 
 ## Shared code
-- `sync.js`, `feedback.js` and `guard.js` are the same in every Big app, and `push.js` in Big Healthy, Big Nudgy and the Suite. The master
+- `sync.js`, `feedback.js`, `guard.js` and `net.js` are the same in every Big app, `push.js` in Big Healthy, Big Nudgy and the
+  Suite, and `csv.js` in the apps that export a spreadsheet. The master
   copies live in the GitHub root at `claude/kit/mobile/shared/`. Never edit a copy alone: change the master, copy it
   into every app that has the file, bump each app.
 - The Suite keeps its own copies of some app rules for its Home cards (for example `dietTarget` for Big Skinny,
   `habitWeek` for Big Healthy). When an app changes how it counts or shows something, check the Suite's card code.
+- A new Big app also goes in the Suite's one-file backup (`ALL_KEYS` in `suite/index.html`); `suite/claude/check-restore.js`
+  fails when one is missing.
 - One Firebase project, `big-juicy-apps`. Data lives at `users/{uid}/apps/{app}`; the rules are in the
   `notify-functions` folder (`firestore.rules`), not in this repo.
 
@@ -75,6 +82,7 @@ block is for a session that has only this repo.
   than the last copy the device saw, so a slow clock does not lose. Two devices editing at once still means one edit
   ends up in a spare, not merged: do not build features that assume they can. `sync-sim.js` must pass.
 - Never change the shape of saved data without a migration and a note in the README's data section.
+- Restoring a backup keeps the old data until the new data has been upgraded and checked (`VALID`); a broken file is refused.
 
 ## Proof
 - Find the cause before changing anything. Say which checks ran and what they gave, and what could not be checked.
