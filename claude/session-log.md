@@ -22,3 +22,4 @@ One row per session, newest at the bottom. Open reminders at the top; drop them 
 | 12 | 2026-12-22 | 0.7.1 | Test scripts that start Edge now delete the throwaway browser profile on exit, with retries (leftovers had filled C:). Ran after the change: pass, nothing left behind. Pushed (3c8f010); no app change. | Nothing from this. |
 | 13 | 2026-12-23 | 0.8.0 | 0.8.0 live: new icon A2, a copper slice with white clock hands. app-check --gate PASS. | Owner checks the home screen icon changed on the phone. |
 | 10 | 2026-12-21 | 0.6.1 | Color bible update 0.6.1: flat copper Ink fills, shared focus ring, palette block with text tokens. a11y-check CLEAN; app-check --gate PASS. |
+| 14 | 2026-12-31 | 0.8.0 | New README screenshot (`docs/screenshot.jpg`) of 0.8.0 on one screen, with made-up punches and the clock set to 2026-12-16. App unchanged. | Nothing from this. |
